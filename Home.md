@@ -16,6 +16,11 @@ sampling rate = 2 * 1000 * 16 = 32000 samples/second
 It is important to note that the sampling rate should be at least twice the maximum frequency of the analog signal being converted, in order to accurately reconstruct the original signal using techniques such as digital signal processing. This is known as the Nyquist rate.
 \\\\\\\\\
 
+
+## the ADC0808 and ADC0809, 
+are functionally identical except that the ADC0808 has a total unadjusted error of ±1⁄2 LSB and the ADC0809 has an unadjusted error of ±1 LSB. They are also related to their big brothers, the ADC0816 and ADC0817 expandable 16 chan- nel converters.
+
+
 ### ADC ADC0809 - input
 tec times (issue 16) page 26 https://github.com/SteveJustin1963/tec-BOOKS/blob/master/TE/Mag/tec_times_1990_03.pdf only a circit is shown , no notes on use or code.
  
