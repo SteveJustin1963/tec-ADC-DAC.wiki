@@ -85,6 +85,47 @@ It is a voice control module.SU-03T is a low-cost,low-power,small-size offline v
 - to control the needle of a scanning electron microscope
 - 
 
+
+## Sampling a 2 x 16-bit A/D converter at a speed of 2 million samples per second using a 10 MHz Z80-like microprocessor is indeed a challenging task. Let's break down the key factors involved:
+
+1. **Sampling Rate**: You want to sample at 2 million samples per second, which means you need to read and process 2 MSPS (Mega Samples Per Second). Each sample is 16 bits, so you need to handle 2 x 16 bits of data per sample cycle.
+
+2. **Microprocessor Speed**: The Z80-like microprocessor operates at 10 MHz. This means it can execute 10 million instructions per second.
+
+3. **Data Handling**: You need to read the data from the A/D converter, process it, and write it to memory. This involves fetching, processing, and storing data.
+
+Now, let's analyze the feasibility:
+
+**Sampling Rate vs. Microprocessor Speed**:
+- With a 10 MHz clock, your microprocessor can theoretically execute 10 million instructions per second.
+- Sampling at 2 MSPS means you have only 5 clock cycles available for each sample.
+
+**Data Handling**:
+- You have 2 x 16 bits of data to handle per sample.
+- Reading 32 bits of data within 5 clock cycles is achievable, but it leaves very little time for processing and storing.
+
+**Memory Bandwidth**:
+- Writing 32 bits of data to memory in 5 clock cycles requires a high memory bandwidth, which might not be achievable with an 8-bit memory bus.
+
+**DMA (Direct Memory Access)**:
+- DMA can help offload some of the data transfer tasks from the CPU, but it still depends on the available memory bandwidth.
+
+**Instruction Cycle Time**:
+- Instruction cycle time becomes crucial. You'll need to optimize your code to minimize the number of instructions required for each data sample.
+
+**External Logic**:
+- To sample both converters simultaneously, you would likely need external logic to manage the synchronization and data routing.
+
+In summary, achieving a sustained sampling rate of 2 MSPS with a 10 MHz Z80-like microprocessor could be challenging due to the tight timing constraints. You may need to consider:
+
+1. Using external logic for data routing and synchronization.
+2. Optimizing your code for minimal instruction cycles.
+3. Ensuring your memory bus can support the required data transfer rates.
+
+If the system requirements cannot be met with the existing hardware, you may need to explore faster microcontrollers or processors with wider data buses to handle the high-speed data acquisition effectively.
+
+
+
 ## Ref
 1. https://microdigisoft.com/microcontroller-8051-interfacing-adc0808-adc0809-with-microcontroller-at89s52/
 - 
